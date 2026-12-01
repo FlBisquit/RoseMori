@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bgp348qol6whv" path="res://entities/explower.gd" id="1_d1aw7"]
 [ext_resource type="PackedScene" uid="uid://bkusjk05lj7gw" path="res://trenchbroom/models/explower.glb" id="1_kicja"]
 [ext_resource type="PackedScene" uid="uid://w6j62xt5arsd" path="res://entities/explowers_heart.tscn" id="3_d1aw7"]
+[ext_resource type="AudioStream" uid="uid://b4hs2xm4p3sc6" path="res://player/heart_beat.wav" id="4_2ba87"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_f3gu4"]
 radius = 1.7994757
@@ -46,6 +47,11 @@ shape = SubResource("SphereShape3D_dhdm4")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=739261033]
 transform = Transform3D(0.625, 0, 0, 0, 0.625, 0, 0, 0, 0.625, 0.09180266, 0.703293, 0.18347657)
 shape = SubResource("CapsuleShape3D_f3gu4")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1508290138]
+stream = ExtResource("4_2ba87")
+unit_size = 4.7
+max_distance = 6.0
 
 [connection signal="body_entered" from="warning_zone" to="." method="_on_warning_zone_body_entered"]
 [connection signal="body_exited" from="warning_zone" to="." method="_on_warning_zone_body_exited"]

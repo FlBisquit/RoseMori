@@ -10,4 +10,6 @@ func interact():
 
 
 func _on_timer_timeout() -> void:
+	if SaveManager.max_level < 5:
+			SaveManager.max_level = 5
 	get_tree().change_scene_to_packed(next_level)

@@ -6,8 +6,11 @@
 [ext_resource type="PackedScene" uid="uid://dlg5cjov74mht" path="res://player/viewpoint_zombie.tscn" id="3_sxblx"]
 [ext_resource type="PackedScene" uid="uid://f0fvumiaeg7s" path="res://player/viewpoint_ghost.glb" id="4_k5rmt"]
 [ext_resource type="Shader" uid="uid://b6dr6yk8f7sv2" path="res://player/zombie.gdshader" id="5_3mkdf"]
+[ext_resource type="PackedScene" uid="uid://df1esuynv3ogj" path="res://trenchbroom/models/cog.glb" id="6_k30su"]
 [ext_resource type="Texture2D" uid="uid://3dqshamrjfr8" path="res://player/seizure/frame_0000.png" id="7_0mtog"]
+[ext_resource type="Texture2D" uid="uid://dw41rc4dyckp1" path="res://player/r key.png" id="7_275ud"]
 [ext_resource type="Texture2D" uid="uid://q21c4t5qlyl6" path="res://player/seizure/frame_0011.png" id="8_djsfl"]
+[ext_resource type="Texture2D" uid="uid://ds2rhm0m4tbcj" path="res://player/use.png" id="8_nqnls"]
 [ext_resource type="Texture2D" uid="uid://bdwygde3xhesk" path="res://player/seizure/frame_0015.png" id="9_k30su"]
 [ext_resource type="Texture2D" uid="uid://bin0skd5wcjik" path="res://player/seizure/frame_0016.png" id="10_h25mp"]
 [ext_resource type="Script" uid="uid://bmjlvjke81slr" path="res://player/menu.gd" id="11_djsfl"]
@@ -24,13 +27,13 @@ shader_parameter/pixel_count = 350.0
 frames = 4
 speed_scale = 3.0
 frame_0/texture = ExtResource("7_0mtog")
-frame_0/duration = 0.3
+frame_0/duration = 0.15
 frame_1/texture = ExtResource("8_djsfl")
-frame_1/duration = 0.3
+frame_1/duration = 0.15
 frame_2/texture = ExtResource("9_k30su")
-frame_2/duration = 0.3
+frame_2/duration = 0.15
 frame_3/texture = ExtResource("10_h25mp")
-frame_3/duration = 0.3
+frame_3/duration = 0.15
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k30su"]
 bg_color = Color(0, 0, 0, 1)
@@ -80,6 +83,13 @@ transform = Transform3D(1, 0, 0, 0, -6.0120655e-08, -1, 0, 1.3754002, -4.371139e
 [node name="holding point" type="Node3D" parent="head/Camera3D/RayCast3D" unique_id=502054832]
 transform = Transform3D(0.9999998, 0, 0, 0, 0.9999999, 0, 0, -1.4210855e-14, 0.9999998, 0, -1.0027815, 0.2474638)
 
+[node name="cog" parent="head/Camera3D" unique_id=1067192703 instance=ExtResource("6_k30su")]
+transform = Transform3D(0.15520169, 0.09943199, 0.23669755, -0.24284402, -0.032886706, 0.17304695, 0.08330201, -0.28112587, 0.06347465, -0.025864393, -0.32776374, -0.6374607)
+visible = false
+
+[node name="drop_pose" type="Node3D" parent="head/Camera3D" unique_id=1521685501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.2824926)
+
 [node name="Control" type="Control" parent="." unique_id=2062917725]
 layout_mode = 3
 anchors_preset = 15
@@ -88,6 +98,18 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="RKey" type="Sprite2D" parent="Control" unique_id=1442808653]
+visible = false
+position = Vector2(1377, 452)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("7_275ud")
+
+[node name="Use" type="Sprite2D" parent="Control" unique_id=268426801]
+visible = false
+position = Vector2(943, 757)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("8_nqnls")
 
 [node name="eyes" type="ColorRect" parent="Control" unique_id=1747810985]
 layout_mode = 1
@@ -132,6 +154,7 @@ grow_vertical = 2
 texture = SubResource("AnimatedTexture_dhdm4")
 
 [node name="Timer" type="Timer" parent="Control/seizure" unique_id=2024877980]
+wait_time = 0.2
 
 [node name="menu" type="Control" parent="Control" unique_id=749383355]
 visible = false

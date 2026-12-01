@@ -3,6 +3,7 @@ extends Node3D
 @onready var explowers_heart: Node3D = $"explowers heart"
 @onready var heart_light: AreaLight3D = $"explowers heart/heart_light"
 @onready var static_body_3d: StaticBody3D = $StaticBody3D
+@onready var heart_beat_sound: AudioStreamPlayer3D = $AudioStreamPlayer3D
 
 var is_warned = false
 var exploded = false
@@ -46,7 +47,11 @@ func _on_trigger_zone_body_entered(body: Node3D) -> void:
 
 func _on_warning_zone_body_entered(body: Node3D) -> void:
 	if body.name == "zombie":
+		if exploded:
+			heart_beat_sound.stop()
+			return
 		is_warned = true
+		heart_beat_sound.play()
 		#print("d")
 
 

@@ -13,7 +13,14 @@ var dead = false
 @onready var seizure_timer: Timer = $Control/seizure/Timer
 @onready var seizure: TextureRect = $Control/seizure
 
+@onready var r_key: Sprite2D = $Control/RKey
+@onready var use: Sprite2D = $Control/Use
+
 @onready var cursor: RayCast3D = $head/Camera3D/RayCast3D
+@onready var drop_pose: Node3D = $head/Camera3D/drop_pose
+
+@onready var cog: Node3D = $head/Camera3D/cog
+var holding_cog = false
 
 @onready var viewmodel_animation_player: AnimationPlayer = $head/Camera3D/viewpoint_zombie/AnimationPlayer
 @onready var viewpoint_zombie: Node3D = $head/Camera3D/viewpoint_zombie
@@ -32,13 +39,32 @@ var body_rots
 
 func interact():
 	if cursor.is_colliding():
-		var target = cursor.get_collider().get_parent()
+		var col = cursor.get_collider()
+		var target = col.get_parent()
+		print(target.name)
+		print(target.get_groups())
 		if target.has_method("interact"):
 			target.interact()
-		if target.is_in_group('pickupable'):
-			var instantiate = target.duplicate()
-			target.queue_free()
-			holding_point.add_child(instantiate)
+		if target.is_in_group("pickupable") or col.is_in_group("pickupable"):
+			print("cog")
+			holding_cog = true
+			#target.queue_free()
+			col.queue_free()
+			cog.visible = true
+
+func looking_at_useable():
+	if !cursor.is_colliding():
+		use.visible = false
+		return
+	
+	var col = cursor.get_collider()
+	var target = col.get_parent()
+	if target.has_method("interact"):
+		use.visible = true
+	elif target.is_in_group("pickupable") or col.is_in_group("pickupable"):
+		use.visible = true
+	else:
+		use.visible = false
 func die():
 	#if dead:
 		#return
@@ -67,10 +93,21 @@ func _unhandled_input(event: InputEvent) -> void:
 		camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-60),deg_to_rad(60))
 	if Input.is_action_just_pressed("interact"):
 		interact()
+	if Input.is_action_just_pressed("drop"):
+		drop_cog()
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	camera.wake_up()
-
+func drop_cog():
+	if !holding_cog:
+		return
+	var cog_scene = load("res://entities/cog.tscn")
+	var instantiate = cog_scene.instantiate()
+	$"..".add_child(instantiate)
+	instantiate.global_position = drop_pose.global_position
+	holding_cog = false
+	cog.visible = false
+	
 func constrain_ghost():
 	var offset = global_position - body_cords
 	if offset.length() > ghost_max_distance:
@@ -145,7 +182,7 @@ func _physics_process(delta: float) -> void:
 	if dead:
 		return
 	switch_char()
-	
+	looking_at_useable()
 	if not is_inside_tree():
 		return
 	if current_char:

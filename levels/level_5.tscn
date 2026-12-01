@@ -13,7 +13,7 @@
 [ext_resource type="Material" uid="uid://cq76upuipq771" path="res://trenchbroom/textures/meat.tres" id="6_g5mgy"]
 [ext_resource type="Script" uid="uid://c2ngx68msft3h" path="res://entities/level_change_zone.gd" id="8_a58qw"]
 [ext_resource type="PackedScene" uid="uid://d0bbknqi4pjmf" path="res://entities/eye_monster_entity.tscn" id="10_gci8k"]
-[ext_resource type="PackedScene" uid="uid://dvoiti4omd4yo" path="res://levels/titres.tscn" id="10_hv08k"]
+[ext_resource type="PackedScene" uid="uid://dvoiti4omd4yo" path="res://levels/credits.tscn" id="10_hv08k"]
 [ext_resource type="AudioStream" uid="uid://b4hs2xm4p3sc6" path="res://player/heart_beat.wav" id="12_hv08k"]
 
 [sub_resource type="Environment" id="Environment_ij65d"]
@@ -177,7 +177,6 @@ collision_layer = 2
 size = Vector3(6.0253296, 3.7947998, 0.3017578)
 material = SubResource("StandardMaterial3D_gder6")
 script = ExtResource("2_a58qw")
-is_moving = true
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="entities" unique_id=1684548559 node_paths=PackedStringArray("source")]
 transform = Transform3D(-0.00073868036, 0, 0.9999997, 0, 1, 0, -0.9999997, 0, -0.00073868036, 18.869808, 1.2431126, -44.370293)
@@ -187,7 +186,7 @@ size = Vector3(19.682709, 18.2108, 1)
 material = SubResource("StandardMaterial3D_gder6")
 script = ExtResource("2_a58qw")
 source = NodePath("../broken_cogs")
-is_moving = true
+is_moving_by_cords = true
 
 [node name="cog" parent="entities" unique_id=1816035418 instance=ExtResource("3_ij65d")]
 transform = Transform3D(0.8938719, 0, 0.44832245, 0, 1, 0, -0.44832245, 0, 0.8938719, 10.566362, 0.7041228, -39.13546)
@@ -345,6 +344,7 @@ use_collision = true
 size = Vector3(1, 9.81488, 9.480713)
 script = ExtResource("8_a58qw")
 next_level = ExtResource("10_hv08k")
+next_level_count = 6
 
 [node name="AreaLight3D" type="OmniLight3D" parent="entities/escape" unique_id=1678909433]
 transform = Transform3D(0.22968686, 0, 0.9732646, 0, 1, 0, -0.9732646, 0, 0.22968686, -1.5934178, 1.4264908, 0.21529984)
@@ -365,7 +365,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48222256, 2.605053, 20.240
 curve = SubResource("Curve3D_gci8k")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="entities/Path3D" unique_id=990001803]
-transform = Transform3D(0.9999938, 4.5393315e-07, 0.0028184818, 0, 1, -0.00016105591, -0.0028184755, 0.00016105527, 0.999996, 0, 0, 0)
+transform = Transform3D(0.99999315, 4.5393315e-07, 0.0028184818, 0, 1, -0.00016105591, -0.0028184736, 0.00016105527, 0.999996, 0, 0, 0)
 
 [node name="eye_monster_entity" parent="entities/Path3D/PathFollow3D" unique_id=864224730 node_paths=PackedStringArray("path") instance=ExtResource("10_gci8k")]
 transform = Transform3D(-1.7484555e-07, 0, -4, 4, -1.7484554e-07, -1.7484555e-07, -1.7484555e-07, -4, 0, 0, 0, 0)

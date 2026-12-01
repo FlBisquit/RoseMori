@@ -1,15 +1,15 @@
 [gd_scene format=4 uid="uid://dvoiti4omd4yo"]
 
-[ext_resource type="Script" uid="uid://cwu5cf7a0awcd" path="res://addons/func_godot/src/map/func_godot_map.gd" id="1_tjm04"]
-[ext_resource type="Resource" uid="uid://dluv16l13acvm" path="res://trenchbroom/settings.tres" id="2_vufuy"]
-[ext_resource type="Material" uid="uid://bjc441gmqapuj" path="res://trenchbroom/textures/grass.tres" id="3_m15cc"]
-[ext_resource type="Material" uid="uid://dw1ytsnpe2fl3" path="res://trenchbroom/textures/bloody_dirt.tres" id="4_wlylt"]
-[ext_resource type="Texture2D" uid="uid://bxlvx8co1o3rq" path="res://rosemori.png" id="5_cy000"]
-[ext_resource type="PackedScene" uid="uid://bgm8kwrrtanv4" path="res://entities/explower.tscn" id="5_m15cc"]
-[ext_resource type="Texture2D" uid="uid://yjsn3v4ctk4d" path="res://thanks for playing.png" id="6_8oymy"]
-[ext_resource type="PackedScene" uid="uid://bq6eamt28o3ls" path="res://trenchbroom/models/steel_rose.glb" id="6_wlylt"]
-[ext_resource type="Shader" uid="uid://b6dr6yk8f7sv2" path="res://player/zombie.gdshader" id="7_p76yd"]
-[ext_resource type="Script" uid="uid://cjxfl1w2xqphq" path="res://levels/titres.gd" id="7_tn3m4"]
+[ext_resource type="PackedScene" uid="uid://bgm8kwrrtanv4" path="res://entities/explower.tscn" id="1_q6ics"]
+[ext_resource type="PackedScene" uid="uid://bq6eamt28o3ls" path="res://trenchbroom/models/steel_rose.glb" id="2_u30jx"]
+[ext_resource type="Script" uid="uid://cjxfl1w2xqphq" path="res://levels/titres.gd" id="3_jwcmf"]
+[ext_resource type="Shader" uid="uid://b6dr6yk8f7sv2" path="res://player/zombie.gdshader" id="4_vgiys"]
+[ext_resource type="Texture2D" uid="uid://bxlvx8co1o3rq" path="res://rosemori.png" id="5_4l1mu"]
+[ext_resource type="Texture2D" uid="uid://yjsn3v4ctk4d" path="res://thanks for playing.png" id="6_mbsel"]
+[ext_resource type="Script" uid="uid://cwu5cf7a0awcd" path="res://addons/func_godot/src/map/func_godot_map.gd" id="7_3xga6"]
+[ext_resource type="Resource" uid="uid://dluv16l13acvm" path="res://trenchbroom/settings.tres" id="8_8s63t"]
+[ext_resource type="Material" uid="uid://bjc441gmqapuj" path="res://trenchbroom/textures/grass.tres" id="9_8ou06"]
+[ext_resource type="Material" uid="uid://dw1ytsnpe2fl3" path="res://trenchbroom/textures/bloody_dirt.tres" id="10_x7p2w"]
 
 [sub_resource type="Environment" id="Environment_7qh1q"]
 background_mode = 1
@@ -25,7 +25,7 @@ volumetric_fog_anisotropy = 0.9
 volumetric_fog_length = 0.26
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_84xkt"]
-shader = ExtResource("7_p76yd")
+shader = ExtResource("4_vgiys")
 shader_parameter/pixel_count = 350.0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_fhumt"]
@@ -35,7 +35,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 168,
 "index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcAGAAZABoAGAAaABsAHAAdAB4AHAAeAB8AIAAhACIAIAAiACMAJAAlACYAJAAmACcAKAApACoAKAAqACsALAAtAC4ALAAuAC8AMAAxADIAMAAyADMANAA1ADYANAA2ADcAOAA5ADoAOAA6ADsAPAA9AD4APAA+AD8APAA/AEAAPABAAEEAQgBDAEQAQgBEAEUAQgBFAEYAQgBGAEcASABJAEoASABKAEsATABNAE4ATABOAE8AUABRAFIAUABSAFMAVABVAFYAVABWAFcAWABZAFoAWABaAFsAXABdAF4AXABeAF8AYABhAGIAYABiAGMAZABlAGYAZABmAGcAaABpAGoAaABqAGsA"),
-"material": ExtResource("3_m15cc"),
+"material": ExtResource("9_8ou06"),
 "name": "grass",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -47,7 +47,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 222,
 "index_data": PackedByteArray("AAABAAIAAwAEAAUABgAHAAgABgAIAAkACgALAAwACgAMAA0ADgAPABAAEQASABMAEQATABQAFQAWABcAGAAZABoAGAAaABsAHAAdAB4AHwAgACEAHwAhACIAHwAiACMAHwAjACQAHwAkACUAJgAnACgAJgAoACkAKgArACwAKgAsAC0ALgAvADAALgAwADEAMgAzADQAMgA0ADUAMgA1ADYAMgA2ADcAOAA5ADoAOAA6ADsAOAA7ADwAOAA8AD0APgA/AEAAPgBAAEEAQgBDAEQAQgBEAEUARgBHAEgARgBIAEkASgBLAEwASgBMAE0ATgBPAFAATgBQAFEATgBRAFIAUwBUAFUAUwBVAFYAUwBWAFcAUwBXAFgAWQBaAFsAWQBbAFwAWQBcAF0AXgBfAGAAYQBiAGMAYQBjAGQAYQBkAGUAYQBlAGYAZwBoAGkAZwBpAGoAZwBqAGsAZwBrAGwAZwBsAG0AbgBvAHAAbgBwAHEAbgBxAHIAcwB0AHUAcwB1AHYAcwB2AHcAeAB5AHoAeAB6AHsAeAB7AHwAfQB+AH8AfQB/AIAAfQCAAIEAggCDAIQAggCEAIUA"),
-"material": ExtResource("4_wlylt"),
+"material": ExtResource("10_x7p2w"),
 "name": "bloody_dirt",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -84,21 +84,21 @@ environment = SubResource("Environment_7qh1q")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1491083056]
 transform = Transform3D(-4.371139e-08, 0.5, -0.8660254, 0, 0.8660254, 0.5, 1, 2.1855694e-08, -3.7855173e-08, 0, 0, 0)
 
-[node name="explower" parent="." unique_id=1099262918 instance=ExtResource("5_m15cc")]
+[node name="explower" parent="." unique_id=1099262918 instance=ExtResource("1_q6ics")]
 transform = Transform3D(-0.1050683, 0.014481631, -0.99435955, 0.13653979, 0.99063456, 9.313226e-10, 0.9850469, -0.13576964, -0.10606163, -0.6696187, 2.3823757, -21.07171)
 
-[node name="steel_rose" parent="." unique_id=701860252 instance=ExtResource("6_wlylt")]
+[node name="steel_rose" parent="." unique_id=701860252 instance=ExtResource("2_u30jx")]
 transform = Transform3D(0.18710966, 0, 0.07063976, 0, 0.2, 0, -0.07063976, 0, 0.18710966, -0.86375606, 3.0418794, -21.187063)
 
-[node name="steel_rose2" parent="." unique_id=1526122455 instance=ExtResource("6_wlylt")]
+[node name="steel_rose2" parent="." unique_id=1526122455 instance=ExtResource("2_u30jx")]
 transform = Transform3D(0.19839278, 0.024189487, -0.0074276696, -0.025304182, 0.18965325, -0.058235284, -4.656613e-10, 0.05870706, 0.19118965, -0.8262972, 2.6607406, -21.26676)
 
-[node name="steel_rose3" parent="." unique_id=112352916 instance=ExtResource("6_wlylt")]
+[node name="steel_rose3" parent="." unique_id=112352916 instance=ExtResource("2_u30jx")]
 transform = Transform3D(0.19726178, 0.015363673, -0.029184652, -0.029638642, 0.160212, -0.11598997, 0.014468493, 0.118726924, 0.1602953, -0.9655393, 2.6650262, -21.358303)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1201260420]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8347765, 3.6919184, -20.72649)
-script = ExtResource("7_tn3m4")
+script = ExtResource("3_jwcmf")
 
 [node name="Control" type="Control" parent="Camera3D" unique_id=2029878972]
 layout_mode = 3
@@ -141,20 +141,20 @@ grow_vertical = 2
 [node name="Rosemori" type="Sprite2D" parent="Camera3D/Control/slides" unique_id=2115619777]
 position = Vector2(953, 533)
 scale = Vector2(1.015625, 1.0240741)
-texture = ExtResource("5_cy000")
+texture = ExtResource("5_4l1mu")
 
 [node name="ThanksForPlaying" type="Sprite2D" parent="Camera3D/Control/slides" unique_id=1938670481]
 position = Vector2(953, 533)
 scale = Vector2(1.01875, 1.0333333)
-texture = ExtResource("6_8oymy")
+texture = ExtResource("6_mbsel")
 
 [node name="slide_time" type="Timer" parent="Camera3D/Control" unique_id=468904950]
 wait_time = 2.0
 
 [node name="FuncGodotMap" type="Node3D" parent="." unique_id=57709154]
-script = ExtResource("1_tjm04")
+script = ExtResource("7_3xga6")
 local_map_file = "uid://c0nw4f3nqqreu"
-map_settings = ExtResource("2_vufuy")
+map_settings = ExtResource("8_8s63t")
 metadata/_custom_type_script = "uid://cwu5cf7a0awcd"
 
 [node name="entity_0_worldspawn" type="StaticBody3D" parent="FuncGodotMap" unique_id=791068628]
