@@ -13,7 +13,7 @@
 [ext_resource type="Material" uid="uid://cq76upuipq771" path="res://trenchbroom/textures/meat.tres" id="6_g5mgy"]
 [ext_resource type="Script" uid="uid://c2ngx68msft3h" path="res://entities/level_change_zone.gd" id="8_a58qw"]
 [ext_resource type="PackedScene" uid="uid://d0bbknqi4pjmf" path="res://entities/eye_monster_entity.tscn" id="10_gci8k"]
-[ext_resource type="PackedScene" uid="uid://b6ai27oi730tp" path="res://test.tscn" id="10_hv08k"]
+[ext_resource type="PackedScene" uid="uid://dvoiti4omd4yo" path="res://levels/titres.tscn" id="10_hv08k"]
 [ext_resource type="AudioStream" uid="uid://b4hs2xm4p3sc6" path="res://player/heart_beat.wav" id="12_hv08k"]
 
 [sub_resource type="Environment" id="Environment_ij65d"]
@@ -365,7 +365,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48222256, 2.605053, 20.240
 curve = SubResource("Curve3D_gci8k")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="entities/Path3D" unique_id=990001803]
-transform = Transform3D(0.999994, 4.5393315e-07, 0.0028184818, 0, 1, -0.00016105591, -0.002818476, 0.00016105527, 0.999996, 0, 0, 0)
+transform = Transform3D(0.9999938, 4.5393315e-07, 0.0028184818, 0, 1, -0.00016105591, -0.0028184755, 0.00016105527, 0.999996, 0, 0, 0)
 
 [node name="eye_monster_entity" parent="entities/Path3D/PathFollow3D" unique_id=864224730 node_paths=PackedStringArray("path") instance=ExtResource("10_gci8k")]
 transform = Transform3D(-1.7484555e-07, 0, -4, 4, -1.7484554e-07, -1.7484555e-07, -1.7484555e-07, -4, 0, 0, 0, 0)

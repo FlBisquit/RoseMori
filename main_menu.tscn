@@ -1,6 +1,15 @@
 [gd_scene format=3 uid="uid://diihn5dbbkc1u"]
 
 [ext_resource type="Script" uid="uid://x4wc676gpovj" path="res://menu.gd" id="1_06t4h"]
+[ext_resource type="Texture2D" uid="uid://bxlvx8co1o3rq" path="res://rosemori.png" id="2_7vrkn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wp76h"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.6745098, 0.6745098, 0.6745098, 1)
 
 [node name="main_menu" type="Node3D" unique_id=1706834331]
 
@@ -13,6 +22,33 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_06t4h")
 
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1100800990]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Quit_button" type="Button" parent="Control" unique_id=407245453]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 59.0
+offset_top = -35.0
+offset_right = 325.0
+offset_bottom = 53.0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.3291589, 0.32915822, 0.32915837, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_wp76h")
+text = "Quit
+"
+
 [node name="Play_button" type="Button" parent="Control" unique_id=2083375388]
 layout_mode = 1
 anchors_preset = 4
@@ -23,7 +59,17 @@ offset_top = -151.0
 offset_right = 324.0
 offset_bottom = -63.0
 grow_vertical = 2
+theme_override_colors/font_color = Color(0.3291589, 0.32915822, 0.32915837, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
 theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_wp76h")
 text = "Play"
 
+[node name="Rosemori" type="Sprite2D" parent="." unique_id=1295001279]
+position = Vector2(1164, 402.00003)
+scale = Vector2(0.6842593, 0.68425924)
+texture = ExtResource("2_7vrkn")
+
+[connection signal="pressed" from="Control/Quit_button" to="Control" method="_on_quit_button_pressed"]
 [connection signal="pressed" from="Control/Play_button" to="Control" method="_on_play_button_pressed"]
