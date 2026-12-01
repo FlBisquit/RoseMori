@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://dfxtiee3aavx6" path="res://entities/bridge.tscn" id="7_gwceb"]
 [ext_resource type="Texture2D" uid="uid://b44mnf1b3vyy0" path="res://trenchbroom/textures/guide2.png" id="8_aerfg"]
 [ext_resource type="PackedScene" uid="uid://oa5supt5b3sh" path="res://entities/lever.tscn" id="8_l53as"]
+[ext_resource type="Texture2D" uid="uid://bh8vf0k5i6smu" path="res://trenchbroom/textures/guide1.png" id="8_nmsli"]
 [ext_resource type="PackedScene" uid="uid://6yc1q1ewbid7" path="res://entities/torch.tscn" id="9_3sk1a"]
 
 [sub_resource type="Environment" id="Environment_mbsyc"]
@@ -35,7 +36,7 @@ uv1_scale = Vector3(4.39, 4.39, 4.39)
 transparency = 2
 alpha_scissor_threshold = 0.5
 alpha_antialiasing_mode = 0
-albedo_texture = ExtResource("8_aerfg")
+albedo_texture = ExtResource("8_nmsli")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_mbsyc"]
 material = SubResource("StandardMaterial3D_nmsli")
