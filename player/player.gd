@@ -53,18 +53,21 @@ func interact():
 			cog.visible = true
 
 func looking_at_useable():
+	use.visible = false
 	if !cursor.is_colliding():
-		use.visible = false
 		return
 	
 	var col = cursor.get_collider()
+	if col == null:
+		return
+		
 	var target = col.get_parent()
-	if target.has_method("interact"):
+	if col.is_in_group("pickupable"):
 		use.visible = true
-	elif target.is_in_group("pickupable") or col.is_in_group("pickupable"):
-		use.visible = true
-	else:
-		use.visible = false
+	elif target != null:
+		if target.is_in_group("pickupable") or target.has_method('interact'):
+			use.visible = true
+
 func die():
 	#if dead:
 		#return
