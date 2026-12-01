@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bqyo5nccwvhwy"]
+
+[ext_resource type="Shader" uid="uid://c6eqqayw8gw6j" path="res://player/texture_scroll.gdshader" id="1_2qfxq"]
+
+[resource]
+shader = ExtResource("1_2qfxq")
+shader_parameter/offset = Vector2(0, 0)

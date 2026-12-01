@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bhn81u5shecck"]
+
+[ext_resource type="PackedScene" uid="uid://df1esuynv3ogj" path="res://trenchbroom/models/cog.glb" id="1_g51qb"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_g51qb"]
+
+[node name="cog" type="RigidBody3D" unique_id=1816035418 groups=["pickupable"]]
+mass = 0.053
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=157671190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005859375, 0.04912567, 0.0063476563)
+shape = SubResource("SphereShape3D_g51qb")
+
+[node name="cog" parent="." unique_id=1067192703 instance=ExtResource("1_g51qb")]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0, 0)

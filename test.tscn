@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://b6ai27oi730tp"]
+
+[ext_resource type="PackedScene" uid="uid://cje7lqw0jumki" path="res://player/zombie.tscn" id="1_37kl0"]
+[ext_resource type="PackedScene" uid="uid://bq6eamt28o3ls" path="res://trenchbroom/models/steel_rose.glb" id="2_8uh7m"]
+
+[sub_resource type="Environment" id="Environment_mbsyc"]
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 16.0
+
+[node name="Node3D" type="Node3D" unique_id=562589291]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=913078452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1416016, -0.010986328, 1.5754395)
+use_collision = true
+size = Vector3(19.607422, 1.0219727, 4.916992)
+
+[node name="Player" parent="." unique_id=1281776033 instance=ExtResource("1_37kl0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2, 1)
+
+[node name="viewpoint_ghost" parent="Player/head/Camera3D" parent_id_path=PackedInt32Array(1281776033, 1877053456) index="1" unique_id=80563840]
+visible = true
+
+[node name="ghost_vision" parent="Player/Control" parent_id_path=PackedInt32Array(1281776033, 2062917725) index="1" unique_id=1450613874]
+visible = true
+
+[node name="steel_rose" parent="." unique_id=701860252 instance=ExtResource("2_8uh7m")]
+transform = Transform3D(1, 0, 0, 0, 2.9802322e-08, -1, 0, 1, 2.9802322e-08, -5.901013, 3.3255935, -10.69117)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=258479396]
+environment = SubResource("Environment_mbsyc")
+
+[editable path="Player"]
+[editable path="Player/head/Camera3D/viewpoint_ghost"]

@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://b3sk6hxs5mdes"]
+
+[ext_resource type="Script" uid="uid://bhep2hu3d4oe4" path="res://player/rooted.gd" id="1_2hnd8"]
+[ext_resource type="Texture2D" uid="uid://ciyqqhm5abuhu" path="res://player/souls.png" id="2_5do7c"]
+
+[node name="rooted" type="Control" unique_id=1543005761]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2hnd8")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=45133416]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_5do7c")
+expand_mode = 1
+stretch_mode = 1

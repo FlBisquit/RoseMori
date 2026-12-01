@@ -1,0 +1,14 @@
+[remap]
+
+importer="func_godot.map"
+type="QuakeMapFile"
+uid="uid://dyam2cdvxcq84"
+path="res://.godot/imported/map_1.9.map-45a03d79a126c652de40e48f9b50dc69.tres"
+
+[deps]
+
+source_file="res://levels/autosave/map_1.9.map"
+dest_files=["res://.godot/imported/map_1.9.map-45a03d79a126c652de40e48f9b50dc69.tres"]
+
+[params]
+

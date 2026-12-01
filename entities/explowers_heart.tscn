@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://w6j62xt5arsd"]
+
+[ext_resource type="PackedScene" uid="uid://dwq4l1mq0kubb" path="res://trenchbroom/models/explowers heart.glb" id="1_j4cha"]
+
+[node name="explowers heart" unique_id=1395570633 instance=ExtResource("1_j4cha")]
+
+[node name="fruit" parent="." index="0" unique_id=1098553881]
+transform = Transform3D(0.99197936, 0, 0, 0, 1.7834973, 0, 0, 0, 1.3530002, 0, 0, 0)

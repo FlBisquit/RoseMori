@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://do627mhuirnou"]
+
+[ext_resource type="Script" uid="uid://c2ngx68msft3h" path="res://entities/level_change_zone.gd" id="1_084kx"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mbsyc"]
+
+[node name="level_change_zone" type="Node3D" unique_id=1519709739]
+script = ExtResource("1_084kx")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=964199095]
+
+[node name="trigger" type="CollisionShape3D" parent="Area3D" unique_id=678845179]
+shape = SubResource("BoxShape3D_mbsyc")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bfpcafl2h8jj6"]
+
+[ext_resource type="Script" uid="uid://brpg8g2dysw66" path="res://entities/signal_reciever.gd" id="1_7ym4h"]
+[ext_resource type="Texture2D" uid="uid://c1a6l6qoy0txs" path="res://trenchbroom/textures/rock_road_light.png" id="1_efvm4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7ym4h"]
+albedo_texture = ExtResource("1_efvm4")
+
+[node name="elevator" type="Node3D" unique_id=578148042]
+script = ExtResource("1_7ym4h")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=221227722]
+transform = Transform3D(3.5976255, 0, 0, 0, 1, 0, 0, 0, 3.8724532, 0, -0.078704834, 0)
+material_override = SubResource("StandardMaterial3D_7ym4h")
+use_collision = true
+collision_layer = 3
+size = Vector3(1, 0.38372803, 1)

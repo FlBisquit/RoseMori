@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://cewtgux4ci8d4"]
+
+[ext_resource type="PackedScene" uid="uid://deyyou47nnp2d" path="res://trenchbroom/models/tonel.glb" id="1_guj0r"]
+[ext_resource type="Texture2D" uid="uid://dsjksxlc703py" path="res://trenchbroom/textures/meat.png" id="2_h1jyg"]
+[ext_resource type="Script" uid="uid://dl8k4db0d2euc" path="res://entities/tonel_pulsating.gd" id="2_kr742"]
+[ext_resource type="Shader" uid="uid://c6syay7hdw4ie" path="res://entities/tonel.gdshader" id="3_kr742"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kr742"]
+render_priority = 0
+shader = ExtResource("3_kr742")
+shader_parameter/overlay_texture = ExtResource("2_h1jyg")
+shader_parameter/offset = Vector2(0, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mbsyc"]
+size = Vector3(11.551666, 11.513831, 1.0891724)
+
+[node name="tonel" unique_id=516855380 instance=ExtResource("1_guj0r")]
+script = ExtResource("2_kr742")
+
+[node name="Cube" parent="." index="0" unique_id=1810037799]
+transform = Transform3D(5.587292, 0.0038193753, -0.014602636, -0.0037141105, 5.5871663, 0.040210363, 0.0146297645, -0.0402005, 5.5871487, -0.34628677, 0.66150093, 0.21082139)
+material_overlay = SubResource("ShaderMaterial_kr742")
+
+[node name="Area3D" type="Area3D" parent="Cube" index="0" unique_id=1758584080]
+transform = Transform3D(0.17897628, -0.00011897595, 0.00046863075, 0.00012234227, 0.17897226, -0.0012877325, -0.0004677632, 0.001288048, 0.17897168, 0.061957024, -0.118076466, -0.038745083)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube/Area3D" index="0" unique_id=1926153689]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5236206, 0.7898102, -5.249298)
+shape = SubResource("BoxShape3D_mbsyc")
+
+[node name="Area3D2" type="Area3D" parent="Cube" index="1" unique_id=235144469]
+transform = Transform3D(0.17897628, 0.00046863075, 0.00011897593, 0.00012234227, -0.0012877403, -0.17897226, -0.0004677632, 0.17897168, -0.0012880558, 0.061871752, 0.010193743, -0.037821926)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube/Area3D2" index="0" unique_id=1098367631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3575592, 0.17624761, -5.249298)
+shape = SubResource("BoxShape3D_mbsyc")
+
+[node name="Area3D3" type="Area3D" parent="Cube" index="2" unique_id=431684929]
+transform = Transform3D(0.17897628, 0.000118975906, -0.00046863075, 0.00012234227, -0.17897226, 0.0012877481, -0.0004677632, -0.0012880636, -0.17897168, 0.061871752, 0.010193743, -0.037821926)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube/Area3D3" index="0" unique_id=841972855]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.40994263, 0.08361769, -5.249298)
+shape = SubResource("BoxShape3D_mbsyc")
+
+[node name="Area3D4" type="Area3D" parent="Cube" index="3" unique_id=1584757642]
+transform = Transform3D(0.17897628, -0.00046863078, -0.00011897589, 0.00012234227, 0.001287756, 0.17897226, -0.0004677632, -0.17897168, 0.0012880715, 0.061871752, 0.010193743, -0.037821926)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube/Area3D4" index="0" unique_id=180783828]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.40994263, 0.08361769, -5.249298)
+shape = SubResource("BoxShape3D_mbsyc")
+
+[connection signal="body_entered" from="Cube/Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_entered" from="Cube/Area3D2" to="." method="_on_area_3d_2_body_entered"]
+[connection signal="body_entered" from="Cube/Area3D3" to="." method="_on_area_3d_3_body_entered"]
+[connection signal="body_entered" from="Cube/Area3D4" to="." method="_on_area_3d_4_body_entered"]

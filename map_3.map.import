@@ -1,0 +1,14 @@
+[remap]
+
+importer="func_godot.map"
+type="QuakeMapFile"
+uid="uid://p3a1srhsychw"
+path="res://.godot/imported/map_3.map-5a84f2adf3ad07d653283019bb7cf53c.tres"
+
+[deps]
+
+source_file="res://map_3.map"
+dest_files=["res://.godot/imported/map_3.map-5a84f2adf3ad07d653283019bb7cf53c.tres"]
+
+[params]
+

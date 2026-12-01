@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://d0bbknqi4pjmf"]
+
+[ext_resource type="Script" uid="uid://b65rkrclrb1dt" path="res://entities/eye_monster_entity.gd" id="1_r8slv"]
+[ext_resource type="PackedScene" uid="uid://l2px1exmdeu" path="res://trenchbroom/models/eye_monster.glb" id="2_dtw3l"]
+[ext_resource type="AudioStream" uid="uid://d3ie6f48atqat" path="res://entities/696331__juanto9889__monster_scream.wav" id="3_dtw3l"]
+[ext_resource type="AudioStream" uid="uid://bkr3vnl8ergxs" path="res://entities/446133__justinvoke__crack-shatter.wav" id="4_6u8bb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mbsyc"]
+size = Vector3(4.3345947, 0.78271484, 4.317871)
+
+[node name="eye_monster_entity" type="Node3D" unique_id=864224730]
+script = ExtResource("1_r8slv")
+
+[node name="eye_monster" parent="." unique_id=1401777219 instance=ExtResource("2_dtw3l")]
+
+[node name="step_cd" type="Timer" parent="." unique_id=1358515949]
+wait_time = 5.0
+autostart = true
+
+[node name="scream" type="AudioStreamPlayer" parent="." unique_id=1558991865]
+stream = ExtResource("3_dtw3l")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=941714872]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1318169962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.020812988, 0.41308594, 0.04272461)
+shape = SubResource("BoxShape3D_mbsyc")
+
+[node name="crack" type="AudioStreamPlayer" parent="." unique_id=1667147062]
+stream = ExtResource("4_6u8bb")
+
+[connection signal="timeout" from="step_cd" to="." method="_on_step_cd_timeout"]
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+
+[editable path="eye_monster"]

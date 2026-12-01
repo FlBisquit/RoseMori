@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dlg5cjov74mht"]
+
+[ext_resource type="PackedScene" uid="uid://cjhuorg5ciwf8" path="res://player/viewpoint.glb" id="1_vxivb"]
+
+[node name="viewpoint_zombie" unique_id=1657616847 instance=ExtResource("1_vxivb")]
+transform = Transform3D(0.09, 0, 0, 0, 0.09, 0, 0, 0, 0.09, 0, 0, 0)
+
+[node name="Skeleton3D" parent="Armature_001" parent_id_path=PackedInt32Array(1053109797) index="0" unique_id=701026236]
+bones/1/position = Vector3(-5.2208687e-08, 0.023638606, -0.95708686)
+bones/1/rotation = Quaternion(-0.57745206, -0.260654, -0.63497764, 0.44205448)
+bones/2/rotation = Quaternion(0.5412424, 0.05005904, 0.022943502, 0.8390616)
+bones/7/position = Vector3(0, 0.023638608, 0.9256778)
+bones/7/rotation = Quaternion(0.7673307, 0.19713607, -0.27865264, 0.542857)
+bones/8/rotation = Quaternion(-0.6354925, -0.32560852, -0.37097096, 0.5937246)
+
+[node name="Big finger" parent="Armature_001/Skeleton3D" index="0" unique_id=1402463452]
+cast_shadow = 0

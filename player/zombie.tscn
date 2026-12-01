@@ -1,0 +1,133 @@
+[gd_scene format=3 uid="uid://cje7lqw0jumki"]
+
+[ext_resource type="Script" uid="uid://dyxka4i5ktc7k" path="res://player/player.gd" id="1_sxblx"]
+[ext_resource type="AudioStream" uid="uid://bkr3vnl8ergxs" path="res://entities/446133__justinvoke__crack-shatter.wav" id="2_163vf"]
+[ext_resource type="Script" uid="uid://cx7omsqisduli" path="res://player/camera_3d.gd" id="2_k5rmt"]
+[ext_resource type="PackedScene" uid="uid://dlg5cjov74mht" path="res://player/viewpoint_zombie.tscn" id="3_sxblx"]
+[ext_resource type="PackedScene" uid="uid://f0fvumiaeg7s" path="res://player/viewpoint_ghost.glb" id="4_k5rmt"]
+[ext_resource type="Shader" uid="uid://b6dr6yk8f7sv2" path="res://player/zombie.gdshader" id="5_3mkdf"]
+[ext_resource type="Texture2D" uid="uid://3dqshamrjfr8" path="res://player/seizure/frame_0000.png" id="7_0mtog"]
+[ext_resource type="Texture2D" uid="uid://q21c4t5qlyl6" path="res://player/seizure/frame_0011.png" id="8_djsfl"]
+[ext_resource type="Texture2D" uid="uid://bdwygde3xhesk" path="res://player/seizure/frame_0015.png" id="9_k30su"]
+[ext_resource type="Texture2D" uid="uid://bin0skd5wcjik" path="res://player/seizure/frame_0016.png" id="10_h25mp"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_mbsyc"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mbsyc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f3gu4"]
+shader = ExtResource("5_3mkdf")
+shader_parameter/pixel_count = 350.0
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_dhdm4"]
+frames = 4
+speed_scale = 3.0
+frame_0/texture = ExtResource("7_0mtog")
+frame_0/duration = 0.3
+frame_1/texture = ExtResource("8_djsfl")
+frame_1/duration = 0.3
+frame_2/texture = ExtResource("9_k30su")
+frame_2/duration = 0.3
+frame_3/texture = ExtResource("10_h25mp")
+frame_3/duration = 0.3
+
+[node name="player" type="CharacterBody3D" unique_id=1281776033]
+collision_mask = 3
+script = ExtResource("1_sxblx")
+
+[node name="crack" type="AudioStreamPlayer" parent="." unique_id=173503928]
+stream = ExtResource("2_163vf")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=64311976]
+mesh = SubResource("CapsuleMesh_mbsyc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=87870438 groups=["player"]]
+shape = SubResource("CapsuleShape3D_mbsyc")
+
+[node name="head" type="Node3D" parent="." unique_id=1660393874]
+
+[node name="Camera3D" type="Camera3D" parent="head" unique_id=1877053456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56060797, -0.13157654)
+script = ExtResource("2_k5rmt")
+
+[node name="viewpoint_zombie" parent="head/Camera3D" unique_id=1657616847 instance=ExtResource("3_sxblx")]
+transform = Transform3D(-3.934025e-09, 0, 0.09, 0, 0.09, 0, -0.09, 0, -3.934025e-09, 0, -0.47228462, 0.4073665)
+
+[node name="viewpoint_ghost" parent="head/Camera3D" unique_id=80563840 instance=ExtResource("4_k5rmt")]
+transform = Transform3D(-3.934025e-09, 0, 0.09, 0, 0.09, 0, -0.09, 0, -3.934025e-09, 0, -0.472, 0.407)
+visible = false
+
+[node name="Skeleton3D" parent="head/Camera3D/viewpoint_ghost/Armature_001" parent_id_path=PackedInt32Array(80563840, 1802785283) index="0" unique_id=1904623030]
+bones/1/position = Vector3(-5.2208687e-08, 0.08024619, -1.0503788)
+bones/1/rotation = Quaternion(-0.57745206, -0.260654, -0.63497764, 0.44205448)
+bones/2/rotation = Quaternion(0.5412424, 0.05005904, 0.022943502, 0.8390616)
+bones/7/position = Vector3(0, 0.05689677, 0.8540591)
+bones/7/rotation = Quaternion(0.7673307, 0.19713607, -0.27865264, 0.542857)
+bones/8/rotation = Quaternion(-0.6354925, -0.32560852, -0.37097096, 0.5937246)
+
+[node name="RayCast3D" type="RayCast3D" parent="head/Camera3D" unique_id=1508415537]
+transform = Transform3D(1, 0, 0, 0, -6.0120655e-08, -1, 0, 1.3754002, -4.371139e-08, 0, 0, 0)
+
+[node name="holding point" type="Node3D" parent="head/Camera3D/RayCast3D" unique_id=502054832]
+transform = Transform3D(0.9999998, 0, 0, 0, 0.9999999, 0, 0, -1.4210855e-14, 0.9999998, 0, -1.0027815, 0.2474638)
+
+[node name="Control" type="Control" parent="." unique_id=2062917725]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="eyes" type="ColorRect" parent="Control" unique_id=1747810985]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ghost_vision" type="ColorRect" parent="Control" unique_id=1450613874]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.42330676, 0.3102122, 1, 0.2784314)
+
+[node name="pixelazation" type="ColorRect" parent="Control" unique_id=1072816880]
+material = SubResource("ShaderMaterial_f3gu4")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="seizure" type="TextureRect" parent="Control" unique_id=150865483]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AnimatedTexture_dhdm4")
+
+[node name="Timer" type="Timer" parent="Control/seizure" unique_id=2024877980]
+
+[node name="wake_up" type="Timer" parent="." unique_id=2102573588]
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Control/seizure/Timer" to="." method="_on_timer_timeout"]
+
+[editable path="head/Camera3D/viewpoint_ghost"]

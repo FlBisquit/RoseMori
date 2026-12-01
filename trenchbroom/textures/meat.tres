@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cq76upuipq771"]
+
+[ext_resource type="Texture2D" uid="uid://dsjksxlc703py" path="res://trenchbroom/textures/meat.png" id="1_ukjpb"]
+
+[resource]
+albedo_texture = ExtResource("1_ukjpb")
+metallic_specular = 0.0
+texture_filter = 2

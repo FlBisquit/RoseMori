@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://nyuu8moafey8"]
+
+[ext_resource type="Script" uid="uid://dcjygfvp3yx5u" path="res://steel_rose.gd" id="1_xhcba"]
+[ext_resource type="PackedScene" uid="uid://bq6eamt28o3ls" path="res://trenchbroom/models/steel_rose.glb" id="2_by2bk"]
+[ext_resource type="PackedScene" uid="uid://be2b7stl2qsj2" path="res://levels/level_5.tscn" id="2_v0147"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xhcba"]
+size = Vector3(0.24584961, 1, 0.22406006)
+
+[node name="steel rose" type="Node3D" unique_id=263213382]
+script = ExtResource("1_xhcba")
+next_level = ExtResource("2_v0147")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1413286442]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=584103167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006225586, 0, 0.013885498)
+shape = SubResource("BoxShape3D_xhcba")
+
+[node name="steel_rose" parent="." unique_id=701860252 instance=ExtResource("2_by2bk")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, -0.82014203, 0)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=436383038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35526848, 0)
+light_energy = 5.0
+omni_range = 2.0
+
+[node name="Timer" type="Timer" parent="." unique_id=2034906334]
+wait_time = 2.0
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://6yc1q1ewbid7"]
+
+[ext_resource type="PackedScene" uid="uid://t3julqdtuj0a" path="res://trenchbroom/models/torch.glb" id="1_ehjt1"]
+[ext_resource type="Texture2D" uid="uid://ms2cuvjc1o6" path="res://trenchbroom/textures/fire_particle.png" id="2_i6b8o"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kyii1"]
+transparency = 3
+alpha_hash_scale = 1.0
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("2_i6b8o")
+backlight_enabled = true
+backlight = Color(0.9882353, 0, 0, 1)
+billboard_mode = 1
+
+[sub_resource type="RibbonTrailMesh" id="RibbonTrailMesh_f3gu4"]
+material = SubResource("StandardMaterial3D_kyii1")
+
+[sub_resource type="Curve" id="Curve_53thy"]
+_data = [Vector2(0.09163347, 0.20652175), 0.0, 0.0, 0, 0, Vector2(0.9601594, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="torch" type="Node3D" unique_id=1578084429]
+
+[node name="torch" parent="." unique_id=881546991 instance=ExtResource("1_ehjt1")]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0, 0)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=13686514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6396644, 0)
+light_color = Color(0.8581889, 0.3436139, 0.27435106, 1)
+light_energy = 11.139
+light_indirect_energy = 8.268
+light_size = 0.339
+omni_range = 5.826
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="." unique_id=1174552514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82335794, 0)
+amount = 10
+lifetime = 0.4
+speed_scale = 0.25
+explosiveness = 0.04
+randomness = 0.17
+mesh = SubResource("RibbonTrailMesh_f3gu4")
+spread = 43.64
+gravity = Vector3(0, 9.8, 0)
+anim_offset_max = 0.37
+anim_offset_curve = SubResource("Curve_53thy")

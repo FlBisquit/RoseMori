@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bgm8kwrrtanv4"]
+
+[ext_resource type="Script" uid="uid://bgp348qol6whv" path="res://entities/explower.gd" id="1_d1aw7"]
+[ext_resource type="PackedScene" uid="uid://bkusjk05lj7gw" path="res://trenchbroom/models/explower.glb" id="1_kicja"]
+[ext_resource type="PackedScene" uid="uid://w6j62xt5arsd" path="res://entities/explowers_heart.tscn" id="3_d1aw7"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_f3gu4"]
+radius = 1.7994757
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_dhdm4"]
+radius = 1.0990314
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_f3gu4"]
+height = 2.38208
+
+[node name="explower" type="Node3D" unique_id=1099262918]
+script = ExtResource("1_d1aw7")
+
+[node name="explower" parent="." unique_id=1417860823 instance=ExtResource("1_kicja")]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, -0.06467402, 0, 0.20371)
+
+[node name="explowers heart" parent="." unique_id=1395570633 instance=ExtResource("3_d1aw7")]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0.18115099, 0.757465, 0.17880538)
+
+[node name="heart_light" type="AreaLight3D" parent="explowers heart" unique_id=1649347762]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0.35341823, -0.041189194, 0.52016425)
+light_color = Color(0.8400426, 0.19082955, 0.20624036, 1)
+light_energy = 15.0
+
+[node name="warning_zone" type="Area3D" parent="." unique_id=504306997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5586728, 0.82871366, 0.28375512)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="warning_zone" unique_id=797289681]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2593896, 0, 0)
+shape = SubResource("SphereShape3D_f3gu4")
+
+[node name="trigger_zone" type="Area3D" parent="." unique_id=914972994]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2793364, 0.7792641, 0.14187756)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="trigger_zone" unique_id=1201458807]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.60715777, 0.00798136, 0)
+shape = SubResource("SphereShape3D_dhdm4")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1548087796]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=739261033]
+transform = Transform3D(0.625, 0, 0, 0, 0.625, 0, 0, 0, 0.625, 0.09180266, 0.703293, 0.18347657)
+shape = SubResource("CapsuleShape3D_f3gu4")
+
+[connection signal="body_entered" from="warning_zone" to="." method="_on_warning_zone_body_entered"]
+[connection signal="body_exited" from="warning_zone" to="." method="_on_warning_zone_body_exited"]
+[connection signal="body_entered" from="trigger_zone" to="." method="_on_trigger_zone_body_entered"]

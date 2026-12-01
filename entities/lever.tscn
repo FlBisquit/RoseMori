@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://oa5supt5b3sh"]
+
+[ext_resource type="Script" uid="uid://cvyx1bvkmoldb" path="res://entities/signal_sender.gd" id="1_0ohsc"]
+[ext_resource type="PackedScene" uid="uid://cnau3507f0lir" path="res://trenchbroom/models/lever handler.glb" id="3_cl6fg"]
+[ext_resource type="PackedScene" uid="uid://bfh04rmxf77k0" path="res://trenchbroom/models/holder.glb" id="3_h3gyv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mbsyc"]
+size = Vector3(1.6023254, 1.6430054, 0.5715332)
+
+[node name="lever" type="Node3D" unique_id=2068002872]
+script = ExtResource("1_0ohsc")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1906896095]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1934622681]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04411316, 0.7889708, 0.06555176)
+shape = SubResource("BoxShape3D_mbsyc")
+
+[node name="lever_axi" type="Node3D" parent="." unique_id=735882739]
+
+[node name="lever handler" parent="lever_axi" unique_id=1211960756 instance=ExtResource("3_cl6fg")]
+transform = Transform3D(0.6928203, 0.4, 0, -0.4, 0.6928203, 0, 0, 0, 0.8, 0, 0, 0.058794558)
+
+[node name="holder" parent="." unique_id=1921256977 instance=ExtResource("3_h3gyv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12694573, 0, 0)

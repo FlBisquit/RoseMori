@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bxmtdlq2ju41g"]
+
+[ext_resource type="Script" uid="uid://c886sbdscn0xh" path="res://broken_cogs.gd" id="1_amhmj"]
+[ext_resource type="PackedScene" uid="uid://df1esuynv3ogj" path="res://trenchbroom/models/cog.glb" id="2_fwkaw"]
+[ext_resource type="Texture2D" uid="uid://n15mfklp5n8l" path="res://trenchbroom/textures/sparkle.png" id="2_u2ltc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mbsyc"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_amhmj"]
+transparency = 3
+alpha_hash_scale = 1.0
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("2_u2ltc")
+billboard_mode = 1
+
+[sub_resource type="RibbonTrailMesh" id="RibbonTrailMesh_mbsyc"]
+material = SubResource("StandardMaterial3D_amhmj")
+section_segments = 7
+
+[node name="broken_cogs" type="Node3D" unique_id=458442902]
+script = ExtResource("1_amhmj")
+
+[node name="cog_1" parent="." unique_id=1067192703 instance=ExtResource("2_fwkaw")]
+transform = Transform3D(-1.7484556e-08, 0.4, 0, -0.4, -1.7484556e-08, 0, 0, 0, 0.4, 0, 0, 0.9679169)
+
+[node name="cog_2" parent="." unique_id=1341216172 instance=ExtResource("2_fwkaw")]
+transform = Transform3D(-1.2363448e-08, 0.4, -1.2363448e-08, -0.28284273, -1.7484556e-08, -0.28284273, -0.28284273, 0, 0.28284273, 0, 0, -0.119746506)
+visible = false
+
+[node name="cog_3" parent="." unique_id=1641583964 instance=ExtResource("2_fwkaw")]
+transform = Transform3D(-1.7484556e-08, 0.4, 0, -0.4, -1.7484556e-08, 0, 0, 0, 0.4, 0, 0, -1.164983)
+
+[node name="cog_2_placeholder" type="Area3D" parent="." unique_id=1967297842]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="cog_2_placeholder" unique_id=409274023]
+shape = SubResource("BoxShape3D_mbsyc")
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="." unique_id=1608274201]
+emitting = false
+lifetime = 0.6
+one_shot = true
+randomness = 0.48
+lifetime_randomness = 0.81
+mesh = SubResource("RibbonTrailMesh_mbsyc")
+direction = Vector3(1, 19, 0)
+spread = 132.2
+gravity = Vector3(5, -1.67, 0)
+initial_velocity_max = 1.0
+scale_amount_min = 0.1
+
+[connection signal="area_entered" from="cog_2_placeholder" to="." method="_on_cog_2_placeholder_area_entered"]
+[connection signal="body_entered" from="cog_2_placeholder" to="." method="_on_cog_2_placeholder_body_entered"]

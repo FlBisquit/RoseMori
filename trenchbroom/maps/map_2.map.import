@@ -1,0 +1,14 @@
+[remap]
+
+importer="func_godot.map"
+type="QuakeMapFile"
+uid="uid://di3gglnef4tb3"
+path="res://.godot/imported/map_2.map-f26ca9435e12a910b64e4679339087d7.tres"
+
+[deps]
+
+source_file="res://trenchbroom/maps/map_2.map"
+dest_files=["res://.godot/imported/map_2.map-f26ca9435e12a910b64e4679339087d7.tres"]
+
+[params]
+

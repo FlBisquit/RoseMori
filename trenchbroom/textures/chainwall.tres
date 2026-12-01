@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://breflorfic8jb"]
+
+[ext_resource type="Texture2D" uid="uid://bh1nl4u0vmmdd" path="res://trenchbroom/textures/{chainwall.png" id="1_v0o44"]
+
+[resource]
+albedo_texture = ExtResource("1_v0o44")
+metallic_specular = 0.0
+texture_filter = 2

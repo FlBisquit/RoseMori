@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dfxtiee3aavx6"]
+
+[ext_resource type="Script" uid="uid://brpg8g2dysw66" path="res://entities/signal_reciever.gd" id="1_x8uta"]
+[ext_resource type="PackedScene" uid="uid://dhjxkoox2db8l" path="res://trenchbroom/models/bridge.glb" id="2_cpp7s"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mbsyc"]
+size = Vector3(4.0510254, 10.645035, 0.4099121)
+
+[node name="bridge" type="Node3D" unique_id=1378856733]
+script = ExtResource("1_x8uta")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=550234853]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1918842983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4810791, 5.236107, -0.0814209)
+shape = SubResource("BoxShape3D_mbsyc")
+
+[node name="bridge" parent="." unique_id=2117102573 instance=ExtResource("2_cpp7s")]
+transform = Transform3D(1.9106855e-15, 4.371139e-08, -1, 1, -4.371139e-08, 0, -4.371139e-08, -1, -4.371139e-08, -0.44452882, 0.5173287, -0.097780466)
