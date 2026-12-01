@@ -15,7 +15,9 @@
 [ext_resource type="PackedScene" uid="uid://do627mhuirnou" path="res://entities/level_change_zone.tscn" id="11_w200a"]
 [ext_resource type="PackedScene" uid="uid://15xmrsrykkdy" path="res://levels/level_3.tscn" id="12_uo0vl"]
 [ext_resource type="PackedScene" uid="uid://bxmtdlq2ju41g" path="res://entities/broken_cogs.tscn" id="13_5orea"]
+[ext_resource type="Texture2D" uid="uid://cgdaw1od3dbtk" path="res://trenchbroom/textures/guide4.png" id="13_ndgrd"]
 [ext_resource type="PackedScene" uid="uid://bhn81u5shecck" path="res://entities/cog.tscn" id="14_0ourt"]
+[ext_resource type="Texture2D" uid="uid://bl6bpnbk1lvkx" path="res://trenchbroom/textures/guide3.png" id="14_h351q"]
 [ext_resource type="Material" uid="uid://bjc441gmqapuj" path="res://trenchbroom/textures/grass.tres" id="15_0ourt"]
 [ext_resource type="PackedScene" uid="uid://bgm8kwrrtanv4" path="res://entities/explower.tscn" id="18_k2aru"]
 
@@ -44,6 +46,25 @@ billboard_mode = 1
 [sub_resource type="RibbonTrailMesh" id="RibbonTrailMesh_f3gu4"]
 material = SubResource("StandardMaterial3D_53thy")
 shape = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f3gu4"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("13_ndgrd")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_mbsyc"]
+material = SubResource("StandardMaterial3D_f3gu4")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dpc8t"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("14_h351q")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_f3gu4"]
+material = SubResource("StandardMaterial3D_dpc8t")
+size = Vector2(5, 5)
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_k2aru"]
 _surfaces = [{
@@ -562,6 +583,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.5, 11.62918, 38.28442)
 [node name="level_change_zone" parent="entities" unique_id=1519709739 instance=ExtResource("11_w200a")]
 transform = Transform3D(40.946518, 0, 0, 0, 23.50846, 0, 0, 0, 53.692917, 147.4365, 70.53125, 28.213247)
 next_level = ExtResource("12_uo0vl")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="entities" unique_id=1847431175]
+transform = Transform3D(-5.9604645e-08, 1, -1.4901161e-08, -0.25881907, -7.450581e-09, -0.96592575, -0.9659258, -5.9604645e-08, 0.25881907, 96.01438, 44.68607, 9.415842)
+mesh = SubResource("PlaneMesh_mbsyc")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="entities" unique_id=1883386062]
+transform = Transform3D(-0.9743791, 0.22491185, 0, -9.831214e-09, -4.2591463e-08, -1, -0.22491185, -0.9743791, 4.371139e-08, 50.83585, 12.437991, 40.204113)
+mesh = SubResource("PlaneMesh_f3gu4")
 
 [node name="FuncGodotMap" type="Node3D" parent="." unique_id=241125871]
 script = ExtResource("7_w200a")
